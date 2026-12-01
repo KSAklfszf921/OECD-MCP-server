@@ -35,7 +35,8 @@ reach 42 hard-coded datasets, 12 of which OECD has since retired or moved.
   Code and Codex know the workflow without reading a resource.
 - **Tool titles and read-only annotations** on every tool.
 - **Streamable HTTP transport** (`oecd-mcp --http`), stateless, with DNS
-  rebinding protection, plus a `Dockerfile`.
+  rebinding protection, plus a `Dockerfile` and a `render.yaml` blueprint for
+  hosting a remote endpoint (for claude.ai, ChatGPT and other URL-based clients).
 - **Flexible dataflow IDs**: aliases (`QNA`, `CLI`, `CPI`, `EO`, …), full IDs
   (`DSD_NAMAIN1@DF_QNA`), short IDs (`DF_QNA`) and full references
   (`OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1`).

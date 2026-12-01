@@ -1,0 +1,18 @@
+# Render Blueprint: deploys the OECD MCP server as a remote (Streamable HTTP)
+# MCP endpoint on Render's free plan. https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: oecd-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/index.js --http
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: OECD_MCP_CACHE_DIR
+        value: /tmp/oecd-mcp

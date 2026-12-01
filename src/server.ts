@@ -318,7 +318,7 @@ export function createServer(
           agency: structure.agency,
           version: structure.version,
           name: structure.name,
-          description: structure.description || undefined,
+          description: cleanText(structure.description, 600) || undefined,
           observations: structure.observationCount,
           time_coverage: structure.timeRange,
           last_updated: structure.lastUpdated,

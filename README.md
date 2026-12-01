@@ -440,6 +440,26 @@ docker build -t oecd-mcp .
 docker run -p 3000:3000 -e OECD_MCP_ALLOWED_HOSTS=oecd.example.com oecd-mcp
 ```
 
+**One-click on Render (free plan).** The repository contains a
+[`render.yaml`](render.yaml) blueprint:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/isakskogstad/OECD-MCP)
+
+When the deploy is ready, your MCP endpoint is
+`https://<your-service>.onrender.com/mcp`. Add that URL where your client asks
+for a remote MCP server:
+
+| Client | Where |
+| --- | --- |
+| Claude (claude.ai, desktop and mobile apps) | Settings → Connectors → Add custom connector |
+| ChatGPT | See OpenAI's guide: [Connect an existing MCP server](https://developers.openai.com/codex/mcp) |
+| Claude Code | `claude mcp add --transport http oecd https://<your-service>.onrender.com/mcp` |
+| Codex | `url = "https://<your-service>.onrender.com/mcp"` under `[mcp_servers.oecd]` |
+
+A free Render service sleeps after 15 minutes without traffic, so the first
+request after a pause can take up to a minute, and its cache is emptied on
+every restart.
+
 Keep two things in mind. All users of a hosted server share the host's IP
 address and therefore OECD's 60 downloads per hour. And the server has no
 authentication of its own, so put it behind your own gateway if it should not
