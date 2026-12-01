@@ -490,7 +490,7 @@ cd OECD-MCP
 npm install
 npm run build
 npm test              # unit tests, offline
-npm run test:live     # contract tests against the real OECD API (uses ~6 requests)
+npm run test:live     # contract tests against the real OECD API (uses ~8 requests)
 npm run inspect       # open the MCP Inspector against the local build
 ```
 

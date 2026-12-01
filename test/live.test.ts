@@ -1,6 +1,6 @@
 /**
  * Contract tests against the real OECD API. Skipped unless OECD_LIVE=1
- * (`npm run test:live`). They use about six requests of OECD's hourly budget.
+ * (`npm run test:live`). They use about eight requests of OECD's hourly budget.
  */
 import { describe, expect, it } from 'vitest';
 import { ALIASES } from '../src/aliases.js';
@@ -39,6 +39,13 @@ describe.skipIf(!live)('OECD API contract', () => {
     expect(result.columns).toContain('TIME_PERIOD');
     expect(result.columns).toContain('OBS_VALUE');
     expect(result.labels.REF_AREA).toMatchObject({ USA: 'United States' });
+  }, 120_000);
+
+  it('queries a second dataflow through its alias with several countries', async () => {
+    const result = await service.queryData({ dataflow: 'UNE_M', filters: { REF_AREA: ['SWE', 'NOR', 'DNK'] }, lastNObservations: 1, limit: 50 });
+    expect(result.dataflow.id).toBe('DSD_LFS@DF_IALFS_UNE_M');
+    expect(result.total_observations).toBeGreaterThan(0);
+    expect(result.returned).toBeLessThanOrEqual(50);
   }, 120_000);
 
   it('reports an empty selection as zero observations', async () => {
