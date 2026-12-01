@@ -127,7 +127,7 @@ export class OecdHttpClient {
           "The OECD API rate limit was reached (HTTP 429).",
           429,
           [
-            `OECD allows ${budget} downloads per hour and IP address; this server has sent ${lastHour} requests in the last hour.`,
+            `OECD allows ${budget} downloads per hour and IP address; this server has sent ${lastHour} in the last hour (other programs on the same address count too).`,
             "Wait before querying again, and prefer one consolidated query over several small ones.",
             "Results already fetched are cached and can be requested again without using the budget.",
           ],
