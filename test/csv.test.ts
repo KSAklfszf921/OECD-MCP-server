@@ -25,6 +25,7 @@ describe('parseCsv', () => {
 describe('cleanText', () => {
   it('removes HTML and decodes entities', () => {
     expect(cleanText('Health&nbsp;&amp; <a href="x">care</a><p />spending')).toBe('Health & care spending');
+    expect(cleanText('Prices &ndash; 2020&#8211;2024 &#x2013; &unknown;')).toBe('Prices – 2020–2024 – &unknown;');
   });
 
   it('truncates at a word boundary', () => {
