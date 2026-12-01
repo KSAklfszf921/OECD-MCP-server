@@ -1,0 +1,950 @@
+{
+ "data": {
+  "dataflows": [
+   {
+    "id": "DSD_STES@DF_CLI",
+    "agencyID": "OECD.SDD.STES",
+    "version": "4.1",
+    "name": "Composite leading indicators",
+    "description": "The composite leading indicator is a times series, formed by aggregating a variety of component indicators which show a reasonably consistent relationship with a reference series (e.g. industrial production IIP up to March 2012 and since then the reference series is GDP) at turning points. The OECD CLI is designed to provide qualitative information on short-term economic movements, especially at the turning points, rather than quantitative measures. Therefore, the main message of CLI movements over time is the increase or decrease, rather than the amplitude of the changes.  The OECD\u2019s headline indicator is the amplitude adjusted CLI. In practice, turning points in the de-trended reference series have been found about 4 to 8 months (on average) after the signals of turning points had been detected in the headline CLI. Detailed information on the OECD methodology for CLIs can be found on the OECD website at:  <a href=\"https://www.oecd.org/en/data/datasets/oecd-composite-leading-indicators-clis.html\">OECD CLIs</a><p />CLIs are calculated for G20 countries plus Spain and 5 zone aggregates. A country CLI comprises a set of component series selected from a wide range of key short-term economic indicators.  CLIs, reference series data (see below) and standardised business and consumer confidence indicators are presented in various forms. <p /><a href=\"https://www.oecd.org/content/dam/oecd/en/data/methods/OECD-System-of-Composite-Leading-Indicators.pdf\">OECD CLI methodology document</a><p /><a href=mailto:stat.contact@oecd.org>OECD statistics contact</a><p />",
+    "annotations": [
+     {
+      "type": "NonProductionDataflow"
+     },
+     {
+      "type": "LAYOUT_ROW",
+      "title": "TIME_PERIOD"
+     },
+     {
+      "type": "LAYOUT_COLUMN",
+      "title": "REF_AREA"
+     },
+     {
+      "type": "NOT_DISPLAYED",
+      "title": "UNIT_MULT=0,OBS_STATUS=A,UNIT_MEASURE=IX,METHODOLOGY=N"
+     },
+     {
+      "type": "DEFAULT",
+      "title": "MEASURE=LI,ADJUSTMENT=AA,FREQ=M,METHODOLOGY=H,LASTNPERIODS=10"
+     },
+     {
+      "type": "COMBINED_CONCEPTS",
+      "title": "COMBINED_UNIT_MEASURE:TRANSFORMATION,ADJUSTMENT,UNIT_MULT"
+     }
+    ]
+   }
+  ],
+  "dataStructures": [
+   {
+    "id": "DSD_STES",
+    "dataStructureComponents": {
+     "attributeList": {
+      "id": "AttributeDescriptor",
+      "attributes": [
+       {
+        "id": "OBS_STATUS",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).OBS_STATUS",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_OBS_STATUS(2.2)"
+        },
+        "assignmentStatus": "Conditional",
+        "attributeRelationship": {
+         "primaryMeasure": "OBS_VALUE"
+        }
+       },
+       {
+        "id": "UNIT_MULT",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).UNIT_MULT",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_UNIT_MULT(1.1)"
+        },
+        "assignmentStatus": "Mandatory",
+        "attributeRelationship": {
+         "dimensions": [
+          "REF_AREA",
+          "FREQ",
+          "MEASURE",
+          "UNIT_MEASURE",
+          "ACTIVITY",
+          "ADJUSTMENT",
+          "TRANSFORMATION",
+          "TIME_HORIZ",
+          "METHODOLOGY"
+         ]
+        }
+       },
+       {
+        "id": "DECIMALS",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).DECIMALS",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_DECIMALS(1.0)"
+        },
+        "assignmentStatus": "Conditional",
+        "attributeRelationship": {
+         "dimensions": [
+          "METHODOLOGY",
+          "TIME_HORIZ",
+          "TRANSFORMATION",
+          "ADJUSTMENT",
+          "ACTIVITY",
+          "UNIT_MEASURE",
+          "MEASURE",
+          "FREQ",
+          "REF_AREA"
+         ]
+        }
+       },
+       {
+        "id": "BASE_PER",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).BASE_PER",
+        "localRepresentation": {
+         "textFormat": {
+          "textType": "ObservationalTimePeriod",
+          "isSequence": false,
+          "isMultiLingual": false
+         }
+        },
+        "assignmentStatus": "Conditional",
+        "attributeRelationship": {
+         "dimensions": [
+          "MEASURE",
+          "UNIT_MEASURE",
+          "ADJUSTMENT",
+          "TRANSFORMATION"
+         ]
+        }
+       }
+      ]
+     },
+     "dimensionList": {
+      "id": "DimensionDescriptor",
+      "dimensions": [
+       {
+        "id": "REF_AREA",
+        "position": 0,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).REF_AREA",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_AREA(1.1)"
+        }
+       },
+       {
+        "id": "FREQ",
+        "position": 1,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).FREQ",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_FREQ(2.1)"
+        }
+       },
+       {
+        "id": "MEASURE",
+        "position": 2,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).MEASURE",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.SDD.STES:CL_MEASURE(1.1)"
+        }
+       },
+       {
+        "id": "UNIT_MEASURE",
+        "position": 3,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).UNIT_MEASURE",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_UNIT_MEASURE(1.0)"
+        }
+       },
+       {
+        "id": "ACTIVITY",
+        "position": 4,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).ACTIVITY",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_ACTIVITY_ISIC4(1.0)"
+        }
+       },
+       {
+        "id": "ADJUSTMENT",
+        "position": 5,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).ADJUSTMENT",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_ADJUSTMENT(1.0)"
+        }
+       },
+       {
+        "id": "TRANSFORMATION",
+        "position": 6,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).TRANSFORMATION",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_TRANSFORMATION(1.0)"
+        }
+       },
+       {
+        "id": "TIME_HORIZ",
+        "position": 7,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).TIME_HORIZ",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.SDD.STES:CL_TIME_HORIZ(1.0)"
+        }
+       },
+       {
+        "id": "METHODOLOGY",
+        "position": 8,
+        "type": "Dimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).METHODOLOGY",
+        "localRepresentation": {
+         "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.SDD.STES:CL_METHODOLOGY(1.0)"
+        }
+       }
+      ],
+      "timeDimensions": [
+       {
+        "id": "TIME_PERIOD",
+        "position": 9,
+        "type": "TimeDimension",
+        "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).TIME_PERIOD",
+        "localRepresentation": {
+         "textFormat": {
+          "textType": "ObservationalTimePeriod",
+          "isSequence": false,
+          "isMultiLingual": false
+         }
+        }
+       }
+      ]
+     },
+     "measureList": {
+      "id": "MeasureDescriptor",
+      "primaryMeasure": {
+       "id": "OBS_VALUE",
+       "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.SDD.STES:CS_STES(4.0).OBS_VALUE",
+       "localRepresentation": {
+        "textFormat": {
+         "textType": "Double",
+         "isSequence": false,
+         "isMultiLingual": false
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "conceptSchemes": [
+   {
+    "id": "CS_STES",
+    "agencyID": "OECD.SDD.STES",
+    "concepts": [
+     {
+      "id": "REF_AREA",
+      "name": "Reference area"
+     },
+     {
+      "id": "FREQ",
+      "name": "Frequency of observation"
+     },
+     {
+      "id": "TIME_PERIOD",
+      "name": "Time period"
+     },
+     {
+      "id": "MEASURE",
+      "name": "Measure"
+     },
+     {
+      "id": "OBS_VALUE",
+      "name": "Observation value"
+     },
+     {
+      "id": "OBS_STATUS",
+      "name": "Observation status"
+     },
+     {
+      "id": "UNIT_MULT",
+      "name": "Unit multiplier"
+     },
+     {
+      "id": "UNIT_MEASURE",
+      "name": "Unit of measure"
+     },
+     {
+      "id": "DECIMALS",
+      "name": "Decimals"
+     },
+     {
+      "id": "ACTIVITY",
+      "name": "Economic activity"
+     },
+     {
+      "id": "ADJUSTMENT",
+      "name": "Adjustment"
+     },
+     {
+      "id": "TRANSFORMATION",
+      "name": "Transformation"
+     },
+     {
+      "id": "TIME_HORIZ",
+      "name": "Time horizon"
+     },
+     {
+      "id": "METHODOLOGY",
+      "name": "Calculation methodology"
+     },
+     {
+      "id": "EDITION",
+      "name": "Edition"
+     },
+     {
+      "id": "BASE_PER",
+      "name": "Base period"
+     }
+    ]
+   }
+  ],
+  "codelists": [
+   {
+    "id": "CL_ACTIVITY_ISIC4",
+    "agencyID": "OECD",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "_T",
+      "name": "Total - all activities"
+     },
+     {
+      "id": "C",
+      "name": "Manufacturing"
+     },
+     {
+      "id": "_Z",
+      "name": "Not applicable"
+     }
+    ]
+   },
+   {
+    "id": "CL_ADJUSTMENT",
+    "agencyID": "OECD",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "AA",
+      "name": "Amplitude adjusted"
+     },
+     {
+      "id": "N",
+      "name": "Neither seasonally adjusted nor calendar adjusted"
+     },
+     {
+      "id": "NOR",
+      "name": "Normalized"
+     },
+     {
+      "id": "RT",
+      "name": "Ratio to trend"
+     },
+     {
+      "id": "T",
+      "name": "Trend"
+     },
+     {
+      "id": "TR",
+      "name": "Trend restored"
+     },
+     {
+      "id": "Y",
+      "name": "Calendar and seasonally adjusted"
+     }
+    ]
+   },
+   {
+    "id": "CL_AREA",
+    "agencyID": "OECD",
+    "version": "1.1",
+    "codes": [
+     {
+      "id": "AUS",
+      "name": "Australia"
+     },
+     {
+      "id": "AUT",
+      "name": "Austria"
+     },
+     {
+      "id": "BEL",
+      "name": "Belgium"
+     },
+     {
+      "id": "CAN",
+      "name": "Canada"
+     },
+     {
+      "id": "CHL",
+      "name": "Chile"
+     },
+     {
+      "id": "COL",
+      "name": "Colombia"
+     },
+     {
+      "id": "CRI",
+      "name": "Costa Rica"
+     },
+     {
+      "id": "CZE",
+      "name": "Czechia"
+     },
+     {
+      "id": "DNK",
+      "name": "Denmark"
+     },
+     {
+      "id": "EST",
+      "name": "Estonia"
+     },
+     {
+      "id": "FIN",
+      "name": "Finland"
+     },
+     {
+      "id": "FRA",
+      "name": "France"
+     },
+     {
+      "id": "DEU",
+      "name": "Germany"
+     },
+     {
+      "id": "GBR",
+      "name": "United Kingdom"
+     },
+     {
+      "id": "USA",
+      "name": "United States"
+     }
+    ]
+   },
+   {
+    "id": "CL_TRANSFORMATION",
+    "agencyID": "OECD",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "G1",
+      "name": "Growth rate, period on period"
+     },
+     {
+      "id": "GY",
+      "name": "Growth rate, over 1 year"
+     },
+     {
+      "id": "IX",
+      "name": "Index"
+     },
+     {
+      "id": "_Z",
+      "name": "Not applicable"
+     }
+    ]
+   },
+   {
+    "id": "CL_UNIT_MEASURE",
+    "agencyID": "OECD",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "IX",
+      "name": "Index"
+     }
+    ]
+   },
+   {
+    "id": "CL_MEASURE",
+    "agencyID": "OECD.SDD.STES",
+    "version": "1.1",
+    "codes": [
+     {
+      "id": "BCICP",
+      "name": "Composite business confidence"
+     },
+     {
+      "id": "CCICP",
+      "name": "Composite consumer confidence"
+     },
+     {
+      "id": "LI",
+      "name": "Composite leading indicator (CLI)"
+     },
+     {
+      "id": "RS",
+      "name": "Reference series (GDP)"
+     },
+     {
+      "id": "LOCO",
+      "name": "CLI components"
+     },
+     {
+      "id": "LOCOAB",
+      "name": "Bank activity"
+     },
+     {
+      "id": "LOCOBC",
+      "name": "Sales expectations"
+     },
+     {
+      "id": "LOCOBD",
+      "name": "Demand or orders inflow tendency"
+     },
+     {
+      "id": "LOCOBE",
+      "name": "Employment tendency"
+     },
+     {
+      "id": "LOCOBF",
+      "name": "Finished goods stocks tendency"
+     },
+     {
+      "id": "LOCOBI",
+      "name": "Prices expectations"
+     },
+     {
+      "id": "LOCOBO",
+      "name": "Order books tendency"
+     },
+     {
+      "id": "LOCOBP",
+      "name": "Production tendency"
+     },
+     {
+      "id": "LOCOBS",
+      "name": "Business situation"
+     },
+     {
+      "id": "LOCOBU",
+      "name": "Capacity utilization tendency"
+     },
+     {
+      "id": "LOCOBX",
+      "name": "Export orders tendency"
+     },
+     {
+      "id": "LOCOCI",
+      "name": "Consumer confidence"
+     },
+     {
+      "id": "LOCODW",
+      "name": "Construction"
+     },
+     {
+      "id": "LOCOEM",
+      "name": "Labour"
+     },
+     {
+      "id": "LOCOEX",
+      "name": "Exchange rate"
+     },
+     {
+      "id": "LOCOHS",
+      "name": "Hours"
+     },
+     {
+      "id": "LOCOIS",
+      "name": "Inventories to shipments"
+     },
+     {
+      "id": "LOCOLT",
+      "name": "Long-term interest rate"
+     },
+     {
+      "id": "LOCOMA",
+      "name": "Monetary aggregates"
+     },
+     {
+      "id": "LOCOMG",
+      "name": "Imports of goods"
+     },
+     {
+      "id": "LOCONT",
+      "name": "Net trade"
+     },
+     {
+      "id": "LOCOOD",
+      "name": "Orders"
+     },
+     {
+      "id": "LOCOPC",
+      "name": "Consumer prices"
+     },
+     {
+      "id": "LOCOPE",
+      "name": "Production of electricity"
+     },
+     {
+      "id": "LOCOPG",
+      "name": "Production of goods"
+     },
+     {
+      "id": "LOCOPM",
+      "name": "Production of non-metallic products"
+     },
+     {
+      "id": "LOCOPP",
+      "name": "Producer prices"
+     },
+     {
+      "id": "LOCOS3",
+      "name": "Servies demand expectations"
+     },
+     {
+      "id": "LOCOSI",
+      "name": "Interest rate spread"
+     },
+     {
+      "id": "LOCOSK",
+      "name": "Stocks"
+     },
+     {
+      "id": "LOCOSP",
+      "name": "Share prices"
+     },
+     {
+      "id": "LOCOST",
+      "name": "Short-term interest rate"
+     },
+     {
+      "id": "LOCOTA",
+      "name": "Tourism activity"
+     },
+     {
+      "id": "LOCOTM",
+      "name": "Imports"
+     },
+     {
+      "id": "LOCOTT",
+      "name": "Terms of trade"
+     },
+     {
+      "id": "LOCOTX",
+      "name": "Exports"
+     },
+     {
+      "id": "LOCOVR",
+      "name": "Cars registrations or sales"
+     }
+    ]
+   },
+   {
+    "id": "CL_METHODOLOGY",
+    "agencyID": "OECD.SDD.STES",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "H",
+      "name": "OECD harmonised"
+     },
+     {
+      "id": "N",
+      "name": "National"
+     }
+    ]
+   },
+   {
+    "id": "CL_TIME_HORIZ",
+    "agencyID": "OECD.SDD.STES",
+    "version": "1.0",
+    "codes": [
+     {
+      "id": "_Z",
+      "name": "Not applicable"
+     }
+    ]
+   },
+   {
+    "id": "CL_FREQ",
+    "agencyID": "SDMX",
+    "version": "2.1",
+    "codes": [
+     {
+      "id": "Q",
+      "name": "Quarterly"
+     },
+     {
+      "id": "M",
+      "name": "Monthly"
+     }
+    ]
+   }
+  ],
+  "contentConstraints": [
+   {
+    "id": "CR_A_DSD_STES@DF_CLI",
+    "type": "Actual",
+    "validFrom": "2026-11-09T11:29:45Z",
+    "annotations": [
+     {
+      "title": "A"
+     },
+     {
+      "id": "obs_count",
+      "title": "240988"
+     }
+    ],
+    "cubeRegions": [
+     {
+      "isIncluded": true,
+      "keyValues": [
+       {
+        "id": "REF_AREA",
+        "values": [
+         "USA",
+         "DEU",
+         "AUS",
+         "FIN",
+         "CAN",
+         "BEL",
+         "GBR",
+         "CHL",
+         "DNK",
+         "FRA",
+         "AUT",
+         "CZE",
+         "COL",
+         "CRI",
+         "EST"
+        ]
+       },
+       {
+        "id": "FREQ",
+        "values": [
+         "Q",
+         "M"
+        ]
+       },
+       {
+        "id": "MEASURE",
+        "values": [
+         "LI",
+         "LOCOTM",
+         "LOCOHS",
+         "RS",
+         "LOCONT",
+         "LOCOEM",
+         "LOCOAB",
+         "LOCOSP",
+         "LOCOSI",
+         "LOCODW",
+         "LOCOMG",
+         "CCICP",
+         "LOCOPP",
+         "LOCOPE",
+         "LOCOBI",
+         "LOCOMA",
+         "LOCOCI",
+         "LOCOBC",
+         "LOCOST",
+         "LOCOPG",
+         "LOCOBO",
+         "LOCOIS",
+         "LOCOTX",
+         "LOCOLT",
+         "LOCOBX",
+         "LOCOBE",
+         "BCICP",
+         "LOCOEX",
+         "LOCOBU",
+         "LOCOSK",
+         "LOCOBP",
+         "LOCOTA",
+         "LOCOPC",
+         "LOCOPM",
+         "LOCOBS",
+         "LOCOS3",
+         "LOCOBD",
+         "LOCOVR",
+         "LOCOTT",
+         "LOCOBF",
+         "LOCOOD"
+        ]
+       },
+       {
+        "id": "UNIT_MEASURE",
+        "values": [
+         "IX"
+        ]
+       },
+       {
+        "id": "ACTIVITY",
+        "values": [
+         "_Z"
+        ]
+       },
+       {
+        "id": "ADJUSTMENT",
+        "values": [
+         "TR",
+         "AA",
+         "Y",
+         "T",
+         "NOR",
+         "RT"
+        ]
+       },
+       {
+        "id": "TRANSFORMATION",
+        "values": [
+         "IX",
+         "GY"
+        ]
+       },
+       {
+        "id": "TIME_HORIZ",
+        "values": [
+         "_Z"
+        ]
+       },
+       {
+        "id": "METHODOLOGY",
+        "values": [
+         "H",
+         "N"
+        ]
+       },
+       {
+        "id": "TIME_PERIOD",
+        "timeRange": {
+         "startPeriod": {
+          "period": "1947-01-01T00:00:00",
+          "isInclusive": true
+         },
+         "endPeriod": {
+          "period": "2026-11-30T00:00:00",
+          "isInclusive": true
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "CR_DSD_STES@DF_CLI",
+    "type": "Allowed",
+    "validFrom": null,
+    "annotations": [],
+    "cubeRegions": [
+     {
+      "isIncluded": true,
+      "keyValues": [
+       {
+        "id": "FREQ",
+        "values": [
+         "M",
+         "Q"
+        ]
+       },
+       {
+        "id": "MEASURE",
+        "values": [
+         "BCICP",
+         "CCICP",
+         "LI",
+         "LOCO",
+         "LOCOAB",
+         "LOCOBC",
+         "LOCOBD",
+         "LOCOBE",
+         "LOCOBF",
+         "LOCOBI",
+         "LOCOBO",
+         "LOCOBP",
+         "LOCOBS",
+         "LOCOBU",
+         "LOCOBX",
+         "LOCOCI",
+         "LOCODW",
+         "LOCOEM",
+         "LOCOEX",
+         "LOCOHS",
+         "LOCOIS",
+         "LOCOLT",
+         "LOCOMA",
+         "LOCOMG",
+         "LOCONT",
+         "LOCOOD",
+         "LOCOPC",
+         "LOCOPE",
+         "LOCOPG",
+         "LOCOPM",
+         "LOCOPP",
+         "LOCOS3",
+         "LOCOSI",
+         "LOCOSK",
+         "LOCOSP",
+         "LOCOST",
+         "LOCOTA",
+         "LOCOTM",
+         "LOCOTT",
+         "LOCOTX",
+         "LOCOVR",
+         "RS"
+        ]
+       },
+       {
+        "id": "UNIT_MEASURE",
+        "values": [
+         "IX"
+        ]
+       },
+       {
+        "id": "ACTIVITY",
+        "values": [
+         "_T",
+         "_Z",
+         "C"
+        ]
+       },
+       {
+        "id": "ADJUSTMENT",
+        "values": [
+         "AA",
+         "N",
+         "NOR",
+         "RT",
+         "T",
+         "TR",
+         "Y"
+        ]
+       },
+       {
+        "id": "TRANSFORMATION",
+        "values": [
+         "_Z",
+         "G1",
+         "GY",
+         "IX"
+        ]
+       },
+       {
+        "id": "TIME_HORIZ",
+        "values": [
+         "_Z"
+        ]
+       },
+       {
+        "id": "METHODOLOGY",
+        "values": [
+         "H",
+         "N"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "data": {
+  "categorisations": [
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_FUA_ENV@DF_GHG__1_3@OECD__OECDCS1__5_2__GEO_GEO_URB",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_FUA_ENV@DF_GHG(1.3)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_URB"
+   },
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_FUA_ENV@DF_GHG__1_5@OECD__OECDCS1__5_3__GEO_GEO_URB",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_FUA_ENV@DF_GHG(1.5)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_URB"
+   },
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_REG_CLIM@DF_GHG__2_4@OECD__OECDCS1__5_2__GEO_GEO_REG_GEO_REG_ENV",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_REG_CLIM@DF_GHG(2.4)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_REG.GEO_REG_ENV"
+   },
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_REG_DEMO@DF_LIFE_EXP__1_0@OECD__OECDCS1__5_0__GEO_GEO_REG",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_REG_DEMO@DF_LIFE_EXP(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_REG"
+   },
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_REG_DEMO@DF_LIFE_EXP__2_0@OECD__OECDCS1__5_0__GEO_GEO_REG_GEO_REG_SOC",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_REG_DEMO@DF_LIFE_EXP(2.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_REG.GEO_REG_SOC"
+   },
+   {
+    "id": "CAT_OECD_CFE_EDS__DSD_REG_DEMO@DF_LIFE_EXP__2_4@OECD__OECDCS1__5_3__GEO_GEO_REG_GEO_REG_SOC",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.CFE.EDS:DSD_REG_DEMO@DF_LIFE_EXP(2.4)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).GEO.GEO_REG.GEO_REG_SOC"
+   },
+   {
+    "id": "CAT_OECD_ELS_HD__DSD_HEALTH_STAT@DF_LE__1_0@OECD__OECDCS1__5_0__HEA_HEA_STA",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.ELS.HD:DSD_HEALTH_STAT@DF_LE(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).HEA.HEA_STA"
+   },
+   {
+    "id": "CAT_OECD_ELS_HD__DSD_HEALTH_STAT@DF_LE__1_1@OECD__OECDCS1__5_3__HEA_HEA_STA",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.ELS.HD:DSD_HEALTH_STAT@DF_LE(1.1)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).HEA.HEA_STA"
+   },
+   {
+    "id": "CAT_OECD_ELS_HD__DSD_SHA@DF_SHA__1_0@OECD__OECDCS1__5_0__HEA_HEA_EXP",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.ELS.HD:DSD_SHA@DF_SHA(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).HEA.HEA_EXP"
+   },
+   {
+    "id": "CAT_OECD_ELS_HD__DSD_SHA@DF_SHA__1_1@OECD__OECDCS1__5_4__HEA_HEA_EXP",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.ELS.HD:DSD_SHA@DF_SHA(1.1)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).HEA.HEA_EXP"
+   },
+   {
+    "id": "CAT_OECD_SDD_NAD__DSD_NAMAIN1@DF_QNA__1_0@OECD__OECDCS1__5_0__ECO_ECO_NAD_ECO_NAD_GNF_ECO_NAD_GNF_GDP",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.NAD:DSD_NAMAIN1@DF_QNA(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_NAD.ECO_NAD_GNF.ECO_NAD_GNF_GDP"
+   },
+   {
+    "id": "CAT_OECD_SDD_NAD__DSD_NAMAIN1@DF_QNA__1_1@OECD__OECDCS1__5_0__ECO_ECO_NAD_ECO_NAD_GNF_ECO_NAD_GNF_GDP",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.NAD:DSD_NAMAIN1@DF_QNA(1.1)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_NAD.ECO_NAD_GNF.ECO_NAD_GNF_GDP"
+   },
+   {
+    "id": "CAT_OECD_SDD_STES__DSD_STES@DF_CLI__4_1@OECD__OECDCS1__5_0__ECO_ECO_LEA",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.STES:DSD_STES@DF_CLI(4.1)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_LEA"
+   },
+   {
+    "id": "CAT_OECD_SDD_TPS__DSD_LFS@DF_IALFS_UNE_M__1_0@OECD__OECDCS1__5_0__ECO_ECO_STS",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_STS"
+   },
+   {
+    "id": "CAT_OECD_SDD_TPS__DSD_LFS@DF_IALFS_UNE_M__1_0@OECD__OECDCS1__5_0__JOB_JOB_UNEMP",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).JOB.JOB_UNEMP"
+   },
+   {
+    "id": "CAT_OECD_SDD_TPS__DSD_PRICES@DF_PRICES_ALL__1_0@OECD__OECDCS1__5_0__ECO_ECO_PRI",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_PRI"
+   },
+   {
+    "id": "CAT_OECD_SDD_TPS__DSD_RHPI@DF_RHPI_ALL__1_0@OECD__OECDCS1__5_0__ECO_ECO_PRI",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.TPS:DSD_RHPI@DF_RHPI_ALL(1.0)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_PRI"
+   },
+   {
+    "id": "CAT_OECD_SDD_TPS__DSD_RHPI@DF_RHPI_ALL__1_1@OECD__OECDCS1__5_4__ECO_ECO_PRI",
+    "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.SDD.TPS:DSD_RHPI@DF_RHPI_ALL(1.1)",
+    "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(5.4).ECO.ECO_PRI"
+   }
+  ]
+ }
+}

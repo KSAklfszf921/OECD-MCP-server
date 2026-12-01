@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.isakskogstad/oecd-mcp",
-  "title": "OECD MCP Server",
-  "description": "OECD economic and statistical data via SDMX API. Access 5,000+ datasets across 17 categories.",
-  "version": "4.0.0",
+  "title": "OECD Data",
+  "description": "Search and query all ~1,500 OECD statistical datasets through the OECD SDMX API.",
+  "version": "5.0.0",
   "websiteUrl": "https://github.com/isakskogstad/OECD-MCP",
   "repository": {
     "url": "https://github.com/isakskogstad/OECD-MCP",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "oecd-mcp",
-      "version": "4.0.0",
+      "version": "5.0.0",
       "transport": {
         "type": "stdio"
       },

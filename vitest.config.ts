@@ -2,9 +2,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    globals: true,
     environment: 'node',
-    testTimeout: 30000,
-    hookTimeout: 30000,
+    include: ['test/**/*.test.ts'],
+    testTimeout: 20_000,
+    env: { OECD_MCP_LOG_LEVEL: 'error' },
   },
 });

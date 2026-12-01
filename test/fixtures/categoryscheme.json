@@ -1,0 +1,547 @@
+{
+ "data": {
+  "categorySchemes": [
+   {
+    "id": "OECDCS1",
+    "categories": [
+     {
+      "id": "AGR",
+      "name": "Agriculture and fisheries",
+      "categories": [
+       {
+        "id": "AGR_TRD",
+        "name": "Agricultural trade and markets"
+       },
+       {
+        "id": "AGR_FDS",
+        "name": "Food systems"
+       },
+       {
+        "id": "AGR_ENS",
+        "name": "Agriculture and environmental sustainability"
+       },
+       {
+        "id": "AGR_OCD",
+        "name": "OECD standards for Agriculture"
+       },
+       {
+        "id": "AGR_PRD",
+        "name": "Agricultural productivity and innovation"
+       },
+       {
+        "id": "AGR_PLM",
+        "name": "Agricultural policy monitoring"
+       },
+       {
+        "id": "AGR_FSA",
+        "name": "Fisheries and aquaculture"
+       }
+      ]
+     },
+     {
+      "id": "DEV",
+      "name": "Development",
+      "categories": [
+       {
+        "id": "DEV_RES",
+        "name": "Development resource flows"
+       },
+       {
+        "id": "DEV_ODA",
+        "name": "Official Development Assistance (ODA)"
+       },
+       {
+        "id": "DEV_KII",
+        "name": "Key indicators of informality (KIIbIH)"
+       },
+       {
+        "id": "DEV_F",
+        "name": "Africa"
+       }
+      ]
+     },
+     {
+      "id": "ECO",
+      "name": "Economy",
+      "categories": [
+       {
+        "id": "ECO_COM",
+        "name": "Competition"
+       },
+       {
+        "id": "ECO_COR",
+        "name": "Corporate sector"
+       },
+       {
+        "id": "ECO_EXT",
+        "name": "External sector"
+       },
+       {
+        "id": "ECO_LEA",
+        "name": "Leading indicators and tendency surveys"
+       },
+       {
+        "id": "ECO_PRI",
+        "name": "Prices"
+       },
+       {
+        "id": "ECO_PRO",
+        "name": "Productivity"
+       },
+       {
+        "id": "ECO_OUT",
+        "name": "Economic outlook"
+       },
+       {
+        "id": "ECO_NAD",
+        "name": "National accounts"
+       },
+       {
+        "id": "ECO_STS",
+        "name": "Short-term economic statistics"
+       },
+       {
+        "id": "ECO_GEO",
+        "name": "Subnational economy"
+       }
+      ]
+     },
+     {
+      "id": "EDU",
+      "name": "Education and skills",
+      "categories": [
+       {
+        "id": "EDU_ATT",
+        "name": "Education attainment"
+       },
+       {
+        "id": "EDU_RES",
+        "name": "Education resources"
+       },
+       {
+        "id": "EDU_PISA",
+        "name": "International student assessment (PISA)"
+       },
+       {
+        "id": "EDU_STU",
+        "name": "Students"
+       },
+       {
+        "id": "EDU_TEA",
+        "name": "Teachers"
+       },
+       {
+        "id": "EDU_YOU",
+        "name": "Youth and the labour market"
+       },
+       {
+        "id": "EDU_GEO",
+        "name": "Subnational education indicators"
+       }
+      ]
+     },
+     {
+      "id": "ENV",
+      "name": "Environment and climate change",
+      "categories": [
+       {
+        "id": "ENV_AC",
+        "name": "Air and climate"
+       },
+       {
+        "id": "ENV_BIO",
+        "name": "Biodiversity, water and ecosystems"
+       },
+       {
+        "id": "ENV_NRG",
+        "name": "Energy"
+       },
+       {
+        "id": "ENV_POL",
+        "name": "Environmental policy"
+       },
+       {
+        "id": "ENV_GRG",
+        "name": "Green growth"
+       },
+       {
+        "id": "ENV_FOR",
+        "name": "Land and forest"
+       },
+       {
+        "id": "ENV_PLS",
+        "name": "Plastics"
+       },
+       {
+        "id": "ENV_REC",
+        "name": "Resource efficiency and circular economy"
+       },
+       {
+        "id": "ENV_TEC",
+        "name": "Technology and innovation"
+       }
+      ]
+     },
+     {
+      "id": "FIN",
+      "name": "Finance and investment",
+      "categories": [
+       {
+        "id": "FIN_CR",
+        "name": "Conversion rates"
+       },
+       {
+        "id": "FIN_IR",
+        "name": "Interest rates"
+       },
+       {
+        "id": "FIN_MON",
+        "name": "Monetary aggregates"
+       },
+       {
+        "id": "FIN_PIN",
+        "name": "Pensions and insurance"
+       },
+       {
+        "id": "FIN_FDI",
+        "name": "Foreign direct investment (FDI)"
+       }
+      ]
+     },
+     {
+      "id": "GOV",
+      "name": "Public governance",
+      "categories": [
+       {
+        "id": "GOV_TRD",
+        "name": "Trust, public services and prosperity"
+       },
+       {
+        "id": "GOV_PPM",
+        "name": "Public policymaking"
+       },
+       {
+        "id": "GOV_ACI",
+        "name": "Anti-corruption and integrity"
+       },
+       {
+        "id": "GOV_REG",
+        "name": "Regulation"
+       },
+       {
+        "id": "GOV_PFB",
+        "name": "Public finance and budgets"
+       },
+       {
+        "id": "GOV_PPR",
+        "name": "Public procurement and infrastructure"
+       },
+       {
+        "id": "GOV_OID",
+        "name": "Openness, innovation and digital government"
+       },
+       {
+        "id": "GOV_IR",
+        "name": "Inclusion and representation"
+       },
+       {
+        "id": "GOV_PEM",
+        "name": "Public employment and management"
+       }
+      ]
+     },
+     {
+      "id": "HEA",
+      "name": "Health",
+      "categories": [
+       {
+        "id": "HEA_EXP",
+        "name": "Health expenditure and financing"
+       },
+       {
+        "id": "HEA_STA",
+        "name": "Health status"
+       },
+       {
+        "id": "HEA_RIS",
+        "name": "Risk factors for health"
+       },
+       {
+        "id": "HEA_RES",
+        "name": "Healthcare human resources"
+       },
+       {
+        "id": "HEA_PRE",
+        "name": "Healthcare provider resources"
+       },
+       {
+        "id": "HEA_PRC",
+        "name": "Healthcare use"
+       },
+       {
+        "id": "HEA_HCQ",
+        "name": "Healthcare quality and outcomes"
+       },
+       {
+        "id": "HEA_PHM",
+        "name": "Pharmaceutical market"
+       },
+       {
+        "id": "HEA_COV",
+        "name": "Healthcare coverage"
+       },
+       {
+        "id": "HEA_LTC",
+        "name": "Long-term care"
+       },
+       {
+        "id": "HEA_GEO",
+        "name": "Subnational health indicators"
+       }
+      ]
+     },
+     {
+      "id": "STI",
+      "name": "Industry, business and entrepreneurship",
+      "categories": [
+       {
+        "id": "STI_ENT",
+        "name": "SMEs and entrepreneurship"
+       },
+       {
+        "id": "STI_IND",
+        "name": "Industry dynamics and globalisation"
+       },
+       {
+        "id": "STI_IBP",
+        "name": "Industry, business and entrepreneurship policy"
+       },
+       {
+        "id": "STI_ISA",
+        "name": "Industry sector analysis"
+       },
+       {
+        "id": "STI_CUL",
+        "name": "Culture, creative industries and sports"
+       },
+       {
+        "id": "STI_TOR",
+        "name": "Tourism"
+       }
+      ]
+     },
+     {
+      "id": "INT",
+      "name": "Science, technology and innovation",
+      "categories": [
+       {
+        "id": "INT_ICT",
+        "name": "Information and communication technology (ICT)"
+       },
+       {
+        "id": "INT_KEY",
+        "name": "Key science and technology indicators"
+       },
+       {
+        "id": "INT_RD",
+        "name": "Research and development (R&D)"
+       },
+       {
+        "id": "INT_PUB",
+        "name": "Innovation and R&D policy"
+       },
+       {
+        "id": "INT_DIG",
+        "name": "Digital economy"
+       },
+       {
+        "id": "INT_BIB",
+        "name": "Bibliometric indicators"
+       },
+       {
+        "id": "INT_PRP",
+        "name": "Intellectual property"
+       }
+      ]
+     },
+     {
+      "id": "JOB",
+      "name": "Employment",
+      "categories": [
+       {
+        "id": "JOB_BW",
+        "name": "Benefits, earnings and wages"
+       },
+       {
+        "id": "JOB_EMP",
+        "name": "Employment indicators"
+       },
+       {
+        "id": "JOB_UNEMP",
+        "name": "Unemployment indicators"
+       },
+       {
+        "id": "JOB_GEO",
+        "name": "Subnational jobs"
+       },
+       {
+        "id": "JOB_PRT",
+        "name": "Employment protection"
+       }
+      ]
+     },
+     {
+      "id": "SOC",
+      "name": "Society",
+      "categories": [
+       {
+        "id": "SOC_AGE",
+        "name": "Ageing"
+       },
+       {
+        "id": "SOC_DEM",
+        "name": "Demography"
+       },
+       {
+        "id": "SOC_INE",
+        "name": "Inclusion and equality"
+       },
+       {
+        "id": "SOC_MIG",
+        "name": "Migration"
+       },
+       {
+        "id": "SOC_POP",
+        "name": "Population by region"
+       },
+       {
+        "id": "SOC_PRO",
+        "name": "Social policy"
+       },
+       {
+        "id": "SOC_WEL",
+        "name": "Well-being and beyond GDP"
+       },
+       {
+        "id": "SOC_POL",
+        "name": "Consumer policy"
+       },
+       {
+        "id": "SOC_GEN",
+        "name": "Gender equality"
+       },
+       {
+        "id": "SOC_GEO",
+        "name": "Subnational social indicators"
+       }
+      ]
+     },
+     {
+      "id": "GEO",
+      "name": "Regional, rural and urban development",
+      "categories": [
+       {
+        "id": "GEO_SNG",
+        "name": "Subnational government finance and employment"
+       },
+       {
+        "id": "GEO_REG",
+        "name": "Regions"
+       },
+       {
+        "id": "GEO_URB",
+        "name": "Cities and functional urban areas"
+       },
+       {
+        "id": "GEO_MUN",
+        "name": "Municipalities and local areas"
+       }
+      ]
+     },
+     {
+      "id": "TRD",
+      "name": "Trade",
+      "categories": [
+       {
+        "id": "TRD_MRK",
+        "name": "Agricultural trade and markets"
+       },
+       {
+        "id": "TRD_GLS",
+        "name": "Global value and supply chains"
+       },
+       {
+        "id": "TRD_DIG",
+        "name": "Digital trade"
+       },
+       {
+        "id": "TRD_POL",
+        "name": "Trade policy"
+       },
+       {
+        "id": "TRD_SUS",
+        "name": "Trade, inclusion and sustainability"
+       },
+       {
+        "id": "TRD_GDS",
+        "name": "Trade in goods and services"
+       },
+       {
+        "id": "TRD_ILL",
+        "name": "Illicit trade"
+       }
+      ]
+     },
+     {
+      "id": "TRA",
+      "name": "Transport",
+      "categories": [
+       {
+        "id": "TRA_STI",
+        "name": "Short term transport indicators"
+       },
+       {
+        "id": "TRA_ATT",
+        "name": "Annual transport trends"
+       },
+       {
+        "id": "TRA_IMS",
+        "name": "Infrastructure investment and maintenance spending"
+       },
+       {
+        "id": "TRA_TPI",
+        "name": "Transport performance indicators"
+       },
+       {
+        "id": "TRA_IRT",
+        "name": "IRTAD Database"
+       }
+      ]
+     },
+     {
+      "id": "TAX",
+      "name": "Taxation",
+      "categories": [
+       {
+        "id": "TAX_CPT",
+        "name": "Corporate tax"
+       },
+       {
+        "id": "TAX_GTR",
+        "name": "Global tax revenues"
+       },
+       {
+        "id": "TAX_PPT",
+        "name": "Personal and property tax"
+       },
+       {
+        "id": "TAX_ENV",
+        "name": "Tax and environment"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

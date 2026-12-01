@@ -1,138 +1,63 @@
-name: OECD API Monitoring
+name: OECD API monitoring
+
+# Runs the contract tests against the real OECD API once a day and keeps a
+# single issue open while they fail (for example when OECD retires a dataflow
+# that has an alias in src/aliases.ts).
 
 on:
   schedule:
-    # Run every day at 06:00 UTC
     - cron: '0 6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'package.json'
 
 permissions:
   contents: read
   issues: write
 
 jobs:
-  test-api:
-    name: Test OECD SDMX API
+  contract:
+    name: Contract tests against sdmx.oecd.org
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build project
-        run: npm run build
-
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Run contract tests
-        id: contract_tests
-        run: |
-          echo "⚠️ Contract tests not yet implemented - skipping"
-          echo "TODO: Create tests/contract/api-contract.test.ts"
-          exit 0
-        continue-on-error: false
+        id: live
+        continue-on-error: true
+        run: npm run test:live
 
-      - name: Create issue if tests fail
-        if: steps.contract_tests.outcome == 'failure'
+      - name: Open or update the tracking issue
+        if: steps.live.outcome == 'failure'
         uses: actions/github-script@v7
         with:
           script: |
-            const title = '⚠️ OECD API Contract Tests Failed';
-            const body = `## API Contract Test Failure
-
-            The OECD SDMX API contract tests have failed.
-
-            **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-            **Triggered by:** ${{ github.event_name }}
-            **Branch:** ${{ github.ref_name }}
-            **Commit:** ${{ github.sha }}
-
-            ### Possible Causes
-            - OECD API endpoint changes
-            - SDMX response structure changes
-            - Network connectivity issues
-            - API temporary unavailability
-
-            ### Action Required
-            1. Review test failure logs
-            2. Check OECD API documentation for changes
-            3. Update client code if necessary
-            4. Re-run tests to verify fix
-
-            ### Related Links
-            - [OECD Data Portal](https://data.oecd.org/)
-            - [SDMX Documentation](https://sdmx.org/)
-            - [Workflow File](${{ github.server_url }}/${{ github.repository }}/blob/main/.github/workflows/api-monitoring.yml)
-            `;
-
-            // Check if issue already exists
-            const issues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: 'open',
-              labels: ['api-monitoring', 'oecd-api']
-            });
-
-            if (issues.data.length === 0) {
-              // Create new issue
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title: title,
-                body: body,
-                labels: ['api-monitoring', 'oecd-api', 'bug']
-              });
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'api-monitoring' });
+            if (open.length > 0) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body: `Still failing: ${run}` });
             } else {
-              // Comment on existing issue
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issues.data[0].number,
-                body: `## Test Failed Again\n\n**Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n**Time:** ${new Date().toISOString()}`
+              await github.rest.issues.create({
+                ...context.repo,
+                title: 'OECD API contract tests are failing',
+                labels: ['api-monitoring'],
+                body: `The daily contract tests against the OECD SDMX API failed.\n\nRun: ${run}\n\nLikely causes: OECD renamed or retired a dataflow listed in \`src/aliases.ts\`, changed a response format, or rate-limited the GitHub runner (HTTP 429, harmless if it passes the next day).`,
               });
             }
 
-      - name: Close issue if tests pass
-        if: steps.contract_tests.outcome == 'success'
+      - name: Close the tracking issue
+        if: steps.live.outcome == 'success'
         uses: actions/github-script@v7
         with:
           script: |
-            const issues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: 'open',
-              labels: ['api-monitoring', 'oecd-api']
-            });
-
-            for (const issue of issues.data) {
-              await github.rest.issues.update({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue.number,
-                state: 'closed'
-              });
-
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue.number,
-                body: '✅ Tests are now passing. Closing this issue.'
-              });
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'api-monitoring' });
+            for (const issue of open) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'Contract tests pass again.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
             }
 
-      - name: Fail workflow if tests failed
-        if: steps.contract_tests.outcome == 'failure'
+      - name: Fail the run when the tests failed
+        if: steps.live.outcome == 'failure'
         run: exit 1

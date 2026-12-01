@@ -1,85 +1,57 @@
 #!/usr/bin/env node
 
 /**
- * OECD MCP Server - stdio transport
- * Provides access to OECD statistical data via SDMX API
+ * OECD MCP server entry point.
+ *
+ *   oecd-mcp            stdio transport (for Claude Desktop, Claude Code, Cursor, …)
+ *   oecd-mcp --http     Streamable HTTP transport on PORT (default 3000)
  */
 
-import { Server } from '@modelcontextprotocol/sdk/server/index.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
-  CallToolRequestSchema,
-  ListResourcesRequestSchema,
-  ListToolsRequestSchema,
-  ReadResourceRequestSchema,
-  ListPromptsRequestSchema,
-  GetPromptRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
-import { OECDClient } from './oecd-client.js';
-import { TOOL_DEFINITIONS, executeTool } from './tools.js';
-import { RESOURCE_DEFINITIONS, readResource } from './resources.js';
-import { PROMPT_DEFINITIONS, getPrompt } from './prompts.js';
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { SERVER_VERSION } from "./config.js";
+import { createServer } from "./server.js";
 
-const client = new OECDClient();
+const HELP = `oecd-mcp ${SERVER_VERSION} - MCP server for OECD statistics
 
-// Create MCP server
-const server = new Server(
-  {
-    name: 'oecd-mcp-server',
-    version: '4.0.0',
-  },
-  {
-    capabilities: {
-      tools: {},
-      resources: {},
-      prompts: {},
-    },
+Usage:
+  oecd-mcp             Run on stdio (default)
+  oecd-mcp --http      Run as an HTTP server (Streamable HTTP on /mcp)
+  oecd-mcp --version   Print the version
+  oecd-mcp --help      Show this help
+
+Environment:
+  PORT, HOST                  HTTP port and bind address (default 3000, 127.0.0.1)
+  OECD_MCP_ALLOWED_HOSTS      Comma-separated Host headers accepted in HTTP mode
+  OECD_MCP_CACHE_DIR          Cache directory, or "off" (default ~/.cache/oecd-mcp)
+  OECD_MCP_LOG_LEVEL          debug | info | warn | error (default warn)
+
+Documentation: https://github.com/isakskogstad/OECD-MCP`;
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log(HELP);
+    return;
   }
-);
+  if (args.includes("--version") || args.includes("-v")) {
+    console.log(SERVER_VERSION);
+    return;
+  }
+  if (args.includes("--http")) {
+    const { startHttpServer } = await import("./http-server.js");
+    await startHttpServer();
+    return;
+  }
 
-// ========== TOOLS ==========
-
-server.setRequestHandler(ListToolsRequestSchema, async () => {
-  return {
-    tools: TOOL_DEFINITIONS,
-  };
-});
-
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
-  const { name, arguments: args } = request.params;
-  return await executeTool(client, name, args);
-});
-
-// ========== RESOURCES ==========
-
-server.setRequestHandler(ListResourcesRequestSchema, async () => {
-  return { resources: RESOURCE_DEFINITIONS };
-});
-
-server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
-  const { uri } = request.params;
-  return readResource(client, uri);
-});
-
-// ========== PROMPTS ==========
-
-server.setRequestHandler(ListPromptsRequestSchema, async () => {
-  return { prompts: PROMPT_DEFINITIONS };
-});
-
-server.setRequestHandler(GetPromptRequestSchema, async (request) => {
-  const { name, arguments: args } = request.params;
-  return getPrompt(name, args || {});
-});
-
-// Start server
-async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error('OECD MCP Server running on stdio');
+  const server = createServer();
+  await server.connect(new StdioServerTransport());
+  // Exit when the client goes away instead of lingering as an orphan process.
+  process.stdin.on("close", () => process.exit(0));
+  // stdout is reserved for the protocol; diagnostics go to stderr.
+  console.error(`oecd-mcp ${SERVER_VERSION} running on stdio`);
 }
 
 main().catch((error) => {
-  console.error('Fatal error:', error);
+  console.error("Fatal error:", error);
   process.exit(1);
 });

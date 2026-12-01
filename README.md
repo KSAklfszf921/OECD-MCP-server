@@ -5,39 +5,201 @@
 # OECD MCP Server
 
 [![npm version](https://img.shields.io/npm/v/oecd-mcp)](https://www.npmjs.com/package/oecd-mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-Published-brightgreen)](https://www.npmjs.com/package/oecd-mcp)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05-green)](https://modelcontextprotocol.io/)
+[![CI](https://github.com/isakskogstad/OECD-MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/isakskogstad/OECD-MCP/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
 
-A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server providing AI assistants access to **OECD's 5,000+ economic and statistical datasets via SDMX API**. By connecting to the MCP server, you can use AI to search, analyze, and compare data from 38 OECD countries across economy, health, education, environment, and more.
+Give your AI assistant direct access to OECD statistics. This
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server lets
+Claude Code, Codex and other MCP clients **search all ~1,500 OECD datasets and
+fetch the numbers** (GDP, inflation, unemployment, health spending, education,
+tax revenue, trade, environment and more) straight from the official
+[OECD SDMX API](https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html).
 
-<details>
-<summary>🇸🇪 Svenska</summary>
+- No account and no API key: the OECD API is public.
+- Runs locally on your machine with one command.
+- Read-only: the server can only look up statistics.
 
-En [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server som ger AI-assistenter tillgång till **OECD:s 5,000+ ekonomiska och statistiska dataset via SDMX API**. Genom att ansluta till MCP-servern kan du med hjälp av AI söka, analysera och jämföra data från 38 OECD-länder inom ekonomi, hälsa, utbildning, miljö och mer.
-
-</details>
-
----
-
-## Quick Start
-
-<details>
-<summary>🇸🇪 Snabbstart (Svenska)</summary>
-
-Det är enkelt att ansluta en LLM / AI-chatbot till MCP-servern. Det enklaste sättet är att använda npm-paketet `oecd-mcp` via `npx`. Nedan finner du guider för olika klienter.
-
-</details>
-
-The easiest way to connect an LLM / AI chatbot to the MCP server is via the published npm package `oecd-mcp` using `npx`. Below you'll find guides for different clients.
+> 🇸🇪 **Svenska:** En MCP-server som ger AI-assistenter som Claude Code och Codex
+> tillgång till OECD:s cirka 1 500 statistikdatabaser. Ingen API-nyckel behövs.
+> Följ [Kom igång](#get-started) nedan: ett kommando räcker.
 
 ---
 
-### Claude Desktop
+## Contents
 
-**1. Open Claude Desktop settings → Developer → "Edit Config"**
+- [Get started](#get-started)
+  - [Claude Code](#claude-code)
+  - [Codex](#codex)
+  - [Other clients](#other-clients)
+- [Using the server](#using-the-server)
+- [What the server offers](#what-the-server-offers)
+- [How a query works](#how-a-query-works)
+- [Good to know: OECD's rate limit](#good-to-know-oecds-rate-limit)
+- [Configuration](#configuration)
+- [Run as an HTTP server](#run-as-an-http-server)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
 
-**2. Add to the JSON file:**
+---
+
+## Get started
+
+**You need:** [Node.js](https://nodejs.org/) 20 or later. Check with:
+
+```bash
+node --version
+```
+
+That is the only requirement. You do not have to download or install the
+server yourself: `npx` fetches it the first time your client starts it.
+
+### Claude Code
+
+**Step 1. Add the server.** Run this in your terminal (not inside a Claude Code
+session):
+
+```bash
+claude mcp add --scope user oecd -- npx -y oecd-mcp
+```
+
+What the parts mean:
+
+| Part | Meaning |
+| --- | --- |
+| `--scope user` | Makes the server available in all your projects. Leave it out to add it to the current project only. |
+| `oecd` | The name you give the server. You will see it in tool names and commands. |
+| `--` | Everything after this is the command Claude Code runs to start the server. |
+| `npx -y oecd-mcp` | Downloads (first time) and starts the server. |
+
+**Step 2. Check that it is connected.**
+
+```bash
+claude mcp list
+```
+
+You should see `oecd` with a ✓. Inside a Claude Code session you can also type
+`/mcp` to see the server, its status and its tools.
+
+**Step 3. Ask something.** Start `claude` and try:
+
+```text
+Use OECD data to compare unemployment in Sweden, Norway and Denmark since 2020.
+```
+
+Claude Code asks for permission the first time it uses a tool from the server.
+All tools are read-only, so it is safe to allow them.
+
+<details>
+<summary><b>Share the server with your team (project scope)</b></summary>
+
+Run the command with `--scope project`, or create a `.mcp.json` file in the
+project root and commit it:
+
+```json
+{
+  "mcpServers": {
+    "oecd": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "oecd-mcp"]
+    }
+  }
+}
+```
+
+Everyone who opens the project in Claude Code is asked to approve the server
+once.
+
+</details>
+
+<details>
+<summary><b>Useful Claude Code commands</b></summary>
+
+| Command | What it does |
+| --- | --- |
+| `claude mcp list` | List servers and their connection status |
+| `claude mcp get oecd` | Show how the server is configured |
+| `claude mcp remove oecd` | Remove the server |
+| `/mcp` (in a session) | Status, tools and reconnect |
+| `/mcp__oecd__compare_countries` (in a session) | Run one of the server's [prompt templates](#prompt-templates) |
+| `@oecd:oecd://filter-guide` (in a session) | Attach one of the server's [resources](#resources) to your message |
+
+Pass settings with `--env`, before the server name:
+
+```bash
+claude mcp add --scope user --env OECD_MCP_LOG_LEVEL=info oecd -- npx -y oecd-mcp
+```
+
+</details>
+
+### Codex
+
+The Codex CLI, the Codex IDE extension and the ChatGPT desktop app share one
+configuration, so you only need to do this once.
+
+**Step 1. Add the server.**
+
+```bash
+codex mcp add oecd -- npx -y oecd-mcp
+```
+
+**Step 2. Check that it is connected.**
+
+```bash
+codex mcp list
+```
+
+Inside the Codex terminal UI you can type `/mcp` to see active servers.
+
+**Step 3. Ask something.** Start `codex` and try:
+
+```text
+Use the OECD tools to show how inflation has developed in the G7 countries over the last two years.
+```
+
+<details>
+<summary><b>Alternative: edit <code>config.toml</code> yourself</b></summary>
+
+Codex stores MCP servers in `~/.codex/config.toml` (or `.codex/config.toml`
+inside a trusted project). Add:
+
+```toml
+[mcp_servers.oecd]
+command = "npx"
+args = ["-y", "oecd-mcp"]
+# Optional, but recommended:
+startup_timeout_sec = 30   # default 10; the first npx download can take longer
+tool_timeout_sec = 120     # default 60; large OECD queries can be slow
+```
+
+Note that the table is called `mcp_servers` (with an underscore).
+
+To pass settings to the server, add an `env` table:
+
+```toml
+[mcp_servers.oecd.env]
+OECD_MCP_LOG_LEVEL = "info"
+```
+
+</details>
+
+<details>
+<summary><b>Alternative: use the settings window</b></summary>
+
+In the ChatGPT desktop app, open **Settings → MCP servers → Add server**. In
+the IDE extension, open the **gear menu → MCP servers → Add server**. Then:
+
+1. Name: `oecd`
+2. Type: **STDIO**
+3. Command: `npx -y oecd-mcp`
+4. Save and restart when asked.
+
+</details>
+
+### Other clients
+
+Most MCP clients use the same JSON block. Add it to the client's MCP
+configuration file and restart the client.
 
 ```json
 {
@@ -50,319 +212,301 @@ The easiest way to connect an LLM / AI chatbot to the MCP server is via the publ
 }
 ```
 
-**3. Save and restart Claude Desktop**
+| Client | Where the block goes |
+| --- | --- |
+| Claude Desktop | Settings → Developer → Edit Config (`claude_desktop_config.json`) |
+| Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` in a project |
+| VS Code | `.vscode/mcp.json`, with the top-level key `servers` instead of `mcpServers` |
+
+Clients that only accept a URL (for example web-based assistants) need the
+server to [run as an HTTP server](#run-as-an-http-server).
 
 ---
 
-### Claude Code
+## Using the server
+
+Just ask in plain language and mention OECD. The assistant picks the tools
+itself. Some questions to try:
+
+- "What is the latest OECD composite leading indicator for the US and Germany?"
+- "Compare health spending as a share of GDP in the Nordic countries, 2010–2023. Use OECD data."
+- "Which OECD datasets cover house prices?"
+- "Show Sweden's quarterly GDP growth for the last three years and link to the source."
+- "How does tax revenue as % of GDP differ between France, the UK and the US?"
+
+Tips for good answers:
+
+- **Name countries and years.** "Sweden and Norway, 2015–2024" gives a precise
+  query; "some countries recently" makes the assistant guess.
+- **Ask for the source.** Every result contains a link to the same selection in
+  [OECD Data Explorer](https://data-explorer.oecd.org/), where you can view,
+  chart and download the data.
+- **One broad question beats many small ones.** See
+  [the rate limit](#good-to-know-oecds-rate-limit).
+
+---
+
+## What the server offers
+
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search_dataflows` | Search all OECD datasets by keyword, ranked by relevance |
+| `list_dataflows` | Browse datasets, optionally by category |
+| `get_categories` | OECD's topic categories and subcategories with dataset counts |
+| `get_popular_datasets` | A short curated list with easy aliases (`QNA`, `CLI`, `CPI`, `EO`, …) |
+| `get_data_structure` | Describe a dataset: dimensions, values that have data, time coverage, last update |
+| `get_dimension_values` | List or search the codes of one dimension (countries, measures, …) |
+| `query_data` | Fetch observations as a compact, labelled table |
+| `get_dataflow_url` | Link to the selection in OECD Data Explorer |
+
+All tools are read-only.
+
+### Prompt templates
+
+Ready-made starting points. In Claude Code they appear as slash commands, for
+example `/mcp__oecd__nordic_comparison`.
+
+| Prompt | Purpose |
+| --- | --- |
+| `analyze_economic_trend` | How an indicator has developed over time |
+| `compare_countries` | Compare countries on an indicator |
+| `get_latest_statistics` | The most recent figures on a topic |
+| `explore_dataset` | Guided tour of one dataset |
+| `find_data_for_question` | Find the right dataset for a question |
+| `build_filter` | Help building the filters for a query |
+| `nordic_comparison` | Compare Denmark, Finland, Iceland, Norway and Sweden |
+
+### Resources
+
+| Resource | Content |
+| --- | --- |
+| `oecd://categories` | Categories and subcategories |
+| `oecd://dataflows/popular` | Popular datasets and their aliases |
+| `oecd://countries` | Country codes, aggregates and country groups |
+| `oecd://filter-guide` | How to select series and periods |
+| `oecd://glossary` | Common dimensions, attributes and codes |
+| `oecd://llm-instructions` | Usage instructions for the assistant |
+| `oecd://api/info` | The OECD API, its rate limit and the server's current usage |
+
+### Popular datasets
+
+| Alias | Dataset |
+| --- | --- |
+| `QNA` | Quarterly National Accounts (GDP and components) |
+| `NAAG` | National Accounts at a Glance (annual GDP, GDP per capita) |
+| `CLI` | Composite leading indicators, business and consumer confidence |
+| `CPI` | Consumer price indices (inflation) |
+| `EO` | OECD Economic Outlook (history and projections) |
+| `UNE_M` | Monthly unemployment rates |
+| `WAGES` | Average annual wages |
+| `HPI` | House price indices |
+| `SHA` | Health expenditure and financing |
+| `LE` | Life expectancy |
+| `IDD` | Income distribution (Gini, poverty) |
+| `SOCX_AGG` | Social expenditure |
+| `REV` | Tax revenues |
+| `MSTI` | Science and technology indicators (R&D) |
+| `GREEN_GROWTH` | Green growth indicators |
+| `DAC1` | Official development assistance |
+
+These are shortcuts. Every other OECD dataset is reachable through
+`search_dataflows`.
+
+---
+
+## How a query works
+
+You normally never see this, but it helps to know what the assistant does:
+
+```text
+1. search_dataflows  {"query": "leading indicators"}
+      → DSD_STES@DF_CLI  "Composite leading indicators"  (alias CLI)
+
+2. get_data_structure  {"dataflow_id": "CLI"}
+      → dimensions REF_AREA, FREQ, MEASURE, ADJUSTMENT, …
+        with the codes that have data, e.g. MEASURE: LI, BCICP, CCICP
+
+3. query_data  {
+     "dataflow_id": "CLI",
+     "filters": {"REF_AREA": ["USA", "DEU"], "FREQ": "M", "MEASURE": "LI", "ADJUSTMENT": "AA"},
+     "start_period": "2025-01"
+   }
+```
+
+The result is a compact table:
+
+```json
+{
+  "dataflow": { "id": "DSD_STES@DF_CLI", "name": "Composite leading indicators" },
+  "total_observations": 20,
+  "constants": { "FREQ": "M (Monthly)", "MEASURE": "LI (Composite leading indicator (CLI))", "UNIT_MEASURE": "IX (Index)" },
+  "columns": ["REF_AREA", "TIME_PERIOD", "OBS_VALUE"],
+  "rows": [["DEU", "2025-01", 100.3], ["DEU", "2025-02", 100.4], ["USA", "2025-01", 100.1]],
+  "labels": { "REF_AREA": { "DEU": "Germany", "USA": "United States" } },
+  "notes": [],
+  "explorer_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&…"
+}
+```
+
+*(The values above are illustrative.)*
+
+- `filters` is keyed by dimension ID. Dimensions you leave out stay open.
+  Unknown dimensions or values are rejected with suggestions before OECD is
+  called.
+- `constants` holds everything that is identical on every row, such as the
+  unit, so it is not repeated.
+- Time is selected with `start_period` / `end_period` (`2023`, `2023-Q4`,
+  `2023-12`) or `last_n_observations` (latest N per series). Without a time
+  range you get the latest 10 observations per series.
+- At most `limit` rows are returned (default 200, max 2,000). If a result is
+  cut, the most recent rows are kept and `notes` says so.
+- The raw SDMX key (`"filter": "USA+DEU.M.LI......"`) is accepted as well.
+
+---
+
+## Good to know: OECD's rate limit
+
+OECD allows **60 downloads per hour per IP address**, blocks requests from VPNs
+and anonymised networks, and may answer with errors when you are close to the
+limit ([OECD's API best practices](https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html)).
+
+The server is built around this:
+
+- The dataset catalogue and dataset structures are cached for 24 hours and
+  query results for 1 hour, in memory and on disk (`~/.cache/oecd-mcp`), so
+  restarts and repeated questions cost nothing.
+- Searching and browsing datasets works from the cached catalogue.
+- When the limit is hit, the assistant gets a clear message with the current
+  usage instead of a cryptic failure.
+
+In practice the limit can kick in earlier when many requests arrive in a short
+burst. If you hit it, wait a while (typically some minutes) and continue. Asking for several countries
+and years in one question uses one download; asking country by country uses
+many.
+
+---
+
+## Configuration
+
+Everything is optional. Set these as environment variables for the server (see
+the `--env` and `env` examples above).
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `OECD_MCP_CACHE_DIR` | `~/.cache/oecd-mcp` | Cache directory. Set to `off` to cache in memory only |
+| `OECD_MCP_LOG_LEVEL` | `warn` | `debug`, `info`, `warn` or `error` (logs go to stderr) |
+| `OECD_MCP_TIMEOUT_MS` | `45000` | Timeout for one request to OECD |
+| `OECD_MCP_MAX_RETRIES` | `1` | Retries after network or server errors |
+| `OECD_MCP_MAX_RESPONSE_MB` | `25` | Largest OECD response the server will download |
+| `OECD_MCP_DATA_TTL_MINUTES` | `60` | How long query results are cached |
+| `OECD_MCP_STRUCTURE_TTL_HOURS` | `24` | How long dataset structures are cached |
+| `OECD_MCP_CATALOG_TTL_HOURS` | `24` | How long the dataset catalogue is cached |
+| `OECD_MCP_MIN_INTERVAL_MS` | `500` | Minimum time between two requests to OECD |
+| `PORT`, `HOST` | `3000`, `127.0.0.1` | HTTP mode only |
+| `OECD_MCP_ALLOWED_HOSTS` | – | HTTP mode only: comma-separated `Host` headers to accept |
+
+---
+
+## Run as an HTTP server
+
+For clients that connect to a URL, or to share one server (and one cache)
+between several users, run the server with the Streamable HTTP transport:
 
 ```bash
-claude mcp add oecd npx -y oecd-mcp
+npx -y oecd-mcp --http        # listens on http://127.0.0.1:3000/mcp
 ```
 
-**Verify:** `claude mcp list`
+Connect to it:
 
----
-
-### OpenAI Codex
-
-**`~/.codex/config.toml`:**
+```bash
+# Claude Code
+claude mcp add --transport http oecd http://localhost:3000/mcp
+```
 
 ```toml
-[mcp.oecd]
-command = "npx"
-args = ["-y", "oecd-mcp"]
-transport = "stdio"
+# Codex: ~/.codex/config.toml
+[mcp_servers.oecd]
+url = "http://localhost:3000/mcp"
 ```
+
+Endpoints: `POST /mcp` (MCP), `GET /health` (status and OECD usage).
+
+**Hosting it publicly.** A `Dockerfile` is included:
+
+```bash
+docker build -t oecd-mcp .
+docker run -p 3000:3000 -e OECD_MCP_ALLOWED_HOSTS=oecd.example.com oecd-mcp
+```
+
+Keep two things in mind. All users of a hosted server share the host's IP
+address and therefore OECD's 60 downloads per hour. And the server has no
+authentication of its own, so put it behind your own gateway if it should not
+be open to everyone.
 
 ---
 
-### From Source
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| The server does not show up or fails to connect | Run `npx -y oecd-mcp --version` in a terminal. If that fails, check `node --version` (20 or later) and your network. |
+| Slow or timed-out start | The first `npx` run downloads the package. Install it once with `npm install -g oecd-mcp` and use `oecd-mcp` as the command instead of `npx -y oecd-mcp`. In Codex you can also raise `startup_timeout_sec`. |
+| "The OECD API rate limit was reached" or repeated server errors | You have used OECD's hourly quota. Wait and try again; cached results still work. |
+| "bot-verification page" or connection errors | OECD blocks VPNs and anonymised networks. Disconnect the VPN. |
+| "… is not an available value of dimension …" | The code does not exist in that dataset. Ask the assistant to look it up with `get_dimension_values`. |
+| No observations | Every value exists, but not in that combination. Ask the assistant to leave more dimensions open. |
+| Windows: `npx` is not found by the client | Use `cmd` as the command with the arguments `/c`, `npx`, `-y`, `oecd-mcp`. |
+| Want to see what happens | Set `OECD_MCP_LOG_LEVEL=debug` and look at the client's MCP logs, or run `npm run inspect` from a clone of this repository. |
+
+---
+
+## Development
 
 ```bash
 git clone https://github.com/isakskogstad/OECD-MCP.git
 cd OECD-MCP
 npm install
 npm run build
+npm test              # unit tests, offline
+npm run test:live     # contract tests against the real OECD API (uses ~6 requests)
+npm run inspect       # open the MCP Inspector against the local build
 ```
 
-Then point your client at `node /absolute/path/to/OECD-MCP/dist/index.js`, e.g.:
+To use a local build in a client, point it at the built file:
 
-```json
-{
-  "mcpServers": {
-    "oecd": {
-      "command": "node",
-      "args": ["/absolute/path/to/OECD-MCP/dist/index.js"]
-    }
-  }
-}
+```bash
+claude mcp add oecd -- node /absolute/path/to/OECD-MCP/dist/index.js
+codex mcp add oecd -- node /absolute/path/to/OECD-MCP/dist/index.js
 ```
 
----
-
-## Features
-
-<details>
-<summary>🇸🇪 Funktioner (Svenska)</summary>
-
-Servern ansluter till OECD SDMX API och ger tillgång till 5,000+ dataset i 17 kategorier.
-
-**OECD SDMX API**
-Tillgång till kvartalsvis nationalräkenskaper (QNA), huvudsakliga ekonomiska indikatorer (MEI), hälsostatistik, utbildningsdata, miljöindikatorer och mer från 38 OECD-medlemsländer plus partnerekonomier.
-
-MCP-servern implementerar MCP-protokollet med stöd för:
-
-- **9 verktyg** — Dataset-upptäckt (5) och dataåtkomst (4)
-- **7 resurser** — Kategorier, länder, filterguide, ordlista, LLM-instruktioner
-- **7 promptmallar** — Ekonomisk analys, landsjämförelser, nordiskt fokus
-
-</details>
-
-The server connects to the OECD SDMX API providing access to 5,000+ datasets across 17 categories:
-
-**OECD SDMX API**
-Access to quarterly national accounts (QNA), main economic indicators (MEI), health statistics, education data, environmental indicators, and more from 38 OECD member countries plus partner economies.
-
-The MCP server implements the MCP protocol with support for:
-
-- **9 tools** — Dataset discovery (5) and data access (4)
-- **7 resources** — Categories, countries, filter guide, glossary, LLM instructions
-- **7 prompt templates** — Economic analysis, country comparisons, Nordic focus
-
-### Tools
-
-| Tool                       | Description                      |
-| -------------------------- | -------------------------------- |
-| `search_dataflows`         | Search for datasets by keyword   |
-| `list_dataflows`           | List datasets by category        |
-| `get_categories`           | List all 17 data categories      |
-| `get_popular_datasets`     | Get commonly used datasets       |
-| `search_indicators`        | Search for specific indicators   |
-| `get_data_structure`       | Get metadata for a dataset       |
-| `query_data`               | Query statistical data           |
-| `get_dataflow_url`         | Generate OECD Data Explorer link |
-| `list_categories_detailed` | Detailed category information    |
-
-### Resources
-
-| Resource                   | Description                          |
-| -------------------------- | ------------------------------------ |
-| `oecd://categories`        | 17 data categories with descriptions |
-| `oecd://dataflows/popular` | Curated popular datasets             |
-| `oecd://countries`         | ISO 3166-1 alpha-3 country codes     |
-| `oecd://filter-guide`      | SDMX filter syntax guide             |
-| `oecd://glossary`          | Definitions of OECD terms            |
-| `oecd://llm-instructions`  | Instructions for AI assistants       |
-| `oecd://api/info`          | API information                      |
-
-### Prompt Templates
-
-| Prompt                   | Description                           |
-| ------------------------ | ------------------------------------- |
-| `analyze_economic_trend` | Analyze economic trends over time     |
-| `compare_countries`      | Compare data between countries        |
-| `get_latest_statistics`  | Get latest statistics                 |
-| `explore_dataset`        | Guided dataset exploration            |
-| `find_data_for_question` | Find the right dataset for a question |
-| `build_filter`           | Help building SDMX filters            |
-| `nordic_comparison`      | Compare Nordic countries              |
-
----
-
-## Use Cases
-
-<details>
-<summary>🇸🇪 Användningsområden (Svenska)</summary>
-
-### Ekonomer & Forskare
-
-**Verktyg:**
-
-| Verktyg              | Beskrivning                             |
-| -------------------- | --------------------------------------- |
-| `query_data`         | Fråga BNP, inflation, arbetslöshetsdata |
-| `search_dataflows`   | Hitta dataset för forskningsfrågor      |
-| `get_data_structure` | Förstå dataset-dimensioner              |
-
-**Exempel:**
-
-- "Jämför BNP-tillväxt mellan G7-länderna 2020-2024"
-- "Analysera inflationstrender i eurozonen"
-- "Hitta data om arbetsproduktivitet per sektor"
-
-**App-exempel:** Mobil ekonomisk brief med BNP-trender och jämförelsediagram.
-
----
-
-### Policyanalytiker
-
-**Verktyg:**
-
-| Verktyg            | Beskrivning                    |
-| ------------------ | ------------------------------ |
-| `get_categories`   | Bläddra i 17 policyområden     |
-| `list_dataflows`   | Hitta relevanta policy-dataset |
-| `get_dataflow_url` | Generera länkar för rapporter  |
-
-**Exempel:**
-
-- "Vilken sjukvårdsutgiftsdata finns för Sverige?"
-- "Hitta utbildningsresultatindikatorer för PISA-analys"
-- "Jämför miljöpolicyer i nordiska länder"
-
-**App-exempel:** Hälsostatistik-dashboard med donutdiagram och landjämförelser.
-
----
-
-### Datajournalister
-
-**Verktyg:**
-
-| Verktyg                | Beskrivning                        |
-| ---------------------- | ---------------------------------- |
-| `search_indicators`    | Hitta specifika mätvärden          |
-| `get_popular_datasets` | Få tillgång till ofta citerad data |
-| `query_data`           | Hämta siffror för artiklar         |
-
-**Exempel:**
-
-- "Hämta senaste arbetslöshetssiffror för EU-länder"
-- "Hitta inkomstojämlikhetsdata (Gini-koefficient)"
-- "Jämför skatteintäkter som % av BNP"
-
-**App-exempel:** Produktivitetsjämförelse med stapeldiagram och trendlinjer.
-
-</details>
-
-### Economists & Researchers
-
-**Tools:**
-
-| Tool                 | Description                             |
-| -------------------- | --------------------------------------- |
-| `query_data`         | Query GDP, inflation, unemployment data |
-| `search_dataflows`   | Find datasets for research questions    |
-| `get_data_structure` | Understand dataset dimensions           |
-
-**Examples:**
-
-- "Compare GDP growth between G7 countries 2020-2024"
-- "Analyze inflation trends in the Eurozone"
-- "Find data on labor productivity by sector"
-
-**App Example:**
-
-<img width="320" alt="GDP Economic Brief" src="https://raw.githubusercontent.com/isakskogstad/OECD-MCP/main/assets/app-examples/app1-mobile-minimalist.png" />
-
-_Mobile economic brief with GDP trends, G7 comparison charts, and sparkline visualizations from the QNA dataset._
-
----
-
-### Policy Analysts
-
-**Tools:**
-
-| Tool               | Description                   |
-| ------------------ | ----------------------------- |
-| `get_categories`   | Browse 17 policy areas        |
-| `list_dataflows`   | Find relevant policy datasets |
-| `get_dataflow_url` | Generate links for reports    |
-
-**Examples:**
-
-- "What healthcare spending data is available for Sweden?"
-- "Find education outcome indicators for PISA analysis"
-- "Compare environmental policies across Nordic countries"
-
-**App Example:**
-
-<img width="500" alt="Health Statistics" src="https://raw.githubusercontent.com/isakskogstad/OECD-MCP/main/assets/app-examples/app2-light-minimalist.png" />
-
-_Health statistics dashboard with donut chart overview and country comparison from the HEALTH_STAT dataset._
-
----
-
-### Data Journalists
-
-**Tools:**
-
-| Tool                   | Description                |
-| ---------------------- | -------------------------- |
-| `search_indicators`    | Find specific metrics      |
-| `get_popular_datasets` | Access commonly cited data |
-| `query_data`           | Get numbers for stories    |
-
-**Examples:**
-
-- "Get latest unemployment figures for EU countries"
-- "Find income inequality data (Gini coefficient)"
-- "Compare tax revenues as % of GDP"
-
----
-
-### Data Categories
-
-<details>
-<summary>View all 17 categories</summary>
-
-| Category        | Code | Description                            | Datasets |
-| --------------- | ---- | -------------------------------------- | -------- |
-| **Economy**     | ECO  | GDP, growth, inflation, interest rates | 500+     |
-| **Employment**  | JOB  | Labor market, wages                    | 300+     |
-| **Trade**       | TRD  | International trade                    | 250+     |
-| **Health**      | HEA  | Healthcare, life expectancy            | 200+     |
-| **Education**   | EDU  | PISA, outcomes                         | 180+     |
-| **Environment** | ENV  | Climate, emissions                     | 150+     |
-| **Innovation**  | STI  | R&D, patents, AI                       | 140+     |
-| **Energy**      | NRG  | Production, renewables                 | 120+     |
-| **Taxation**    | TAX  | Tax revenues, tax rates                | 100+     |
-| **Finance**     | FIN  | Markets, banking                       | 95+      |
-| **Government**  | GOV  | Governance, public sector              | 90+      |
-| **Social**      | SOC  | Inequality, quality of life            | 85+      |
-| **Agriculture** | AGR  | Production, food security              | 75+      |
-| **Industry**    | IND  | Industrial production                  | 70+      |
-| **Development** | DEV  | Development aid                        | 60+      |
-| **Transport**   | TRA  | Infrastructure, mobility               | 50+      |
-| **Regional**    | REG  | Subnational data                       | 45+      |
-
-</details>
+Project layout:
+
+| File | Responsibility |
+| --- | --- |
+| `src/index.ts` | Entry point (stdio, `--http`) |
+| `src/server.ts` | MCP tools, resources and instructions |
+| `src/prompts.ts`, `src/guides.ts` | Prompt templates and static guidance |
+| `src/oecd.ts` | Queries: builds requests, shapes results |
+| `src/catalog.ts` | Dataset catalogue, search and ID resolution |
+| `src/structure.ts` | Dataset structures and filter-to-key conversion |
+| `src/http-client.ts`, `src/cache.ts` | OECD HTTP access, rate limit, cache |
+| `src/aliases.ts` | Short aliases for popular datasets |
+| `src/http-server.ts` | Streamable HTTP transport |
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). Issues and pull requests
+are welcome.
 
 ---
 
 ## About
 
-<details>
-<summary>🇸🇪 Om (Svenska)</summary>
+Created by [Isak Skogstad](https://www.linkedin.com/in/isak-skogstad/) ·
+[isak.skogstad@me.com](mailto:isak.skogstad@me.com)
 
-**Skapad av:** [Isak Skogstad](https://www.linkedin.com/in/isak-skogstad/)
+This project is independent and is not affiliated with or endorsed by the OECD.
+Data comes from the OECD's public SDMX API and is subject to the
+[OECD Terms and Conditions](https://www.oecd.org/en/about/terms-conditions.html).
 
-**Kontakt:** [isak.skogstad@me.com](mailto:isak.skogstad@me.com)
-
-**Fristående:** Detta projekt är fristående och är inte anslutet till, godkänt av eller officiellt kopplat till OECD (Organisationen för ekonomiskt samarbete och utveckling).
-
-**Användarvillkor:** Data tillhandahålls via OECD:s öppna SDMX API. Se [OECD:s användarvillkor](https://www.oecd.org/termsandconditions/) för användningsvillkor.
-
-</details>
-
-**Created by:** [Isak Skogstad](https://www.linkedin.com/in/isak-skogstad/)
-
-**Contact:** [isak.skogstad@me.com](mailto:isak.skogstad@me.com)
-
-**Disclaimer:** This project is independent and not affiliated with, endorsed by, or officially connected to the OECD (Organisation for Economic Co-operation and Development).
-
-**Terms of use:** Data is provided via OECD's open SDMX API. See [OECD Terms and Conditions](https://www.oecd.org/termsandconditions/) for usage conditions.
-
----
-
-## Resources
-
-- **OECD Data Portal:** https://data.oecd.org/
-- **SDMX Standard:** https://sdmx.org/
-- **MCP Documentation:** https://modelcontextprotocol.io/
-- **npm Package:** https://www.npmjs.com/package/oecd-mcp
-- **Issues:** [GitHub Issues](https://github.com/isakskogstad/OECD-MCP/issues)
-
----
-
-**Built with** [Model Context Protocol SDK](https://github.com/modelcontextprotocol) | **Version** 4.0.0
+Licensed under the [MIT License](LICENSE).
